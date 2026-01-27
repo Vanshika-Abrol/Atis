@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { Linkedin, Twitter, Facebook } from "lucide-react"
 
 const footerLinks = {
@@ -26,24 +27,43 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer className="bg-foreground/95 text-background py-20">
+    // Changed bg-foreground/95 text-background to bg-black text-white
+    <footer className="bg-black text-white py-20">
       <div className="section-container">
         <div className="grid md:grid-cols-5 gap-8 mb-12">
+          
+          {/* Logo + Description */}
           <div>
-            <div className="w-8 h-8 bg-accent rounded-lg flex items-center justify-center mb-4">
-              <span className="text-foreground font-bold">A</span>
-            </div>
-            <h3 className="font-bold text-lg mb-2">ATIS</h3>
-            <p className="text-sm text-background/70">Arya Tech IT Solutions</p>
+            <Link href="/" className="inline-block mb-4">
+              <Image
+                src="/logo-black.png"
+                alt="ATIS Logo"
+                width={140}
+                height={45}
+                className="h-10 w-auto"
+                priority
+              />
+            </Link>
+
+            {/* Changed text-background/70 to text-white/70 for contrast on black */}
+            <p className="text-sm text-white/70">
+              Arya Tech IT Solutions
+            </p>
           </div>
 
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h4 className="font-semibold mb-4 text-sm uppercase tracking-wide">{category}</h4>
+              <h4 className="font-semibold mb-4 text-sm uppercase tracking-wide">
+                {category}
+              </h4>
               <ul className="space-y-3">
                 {links.map((link, idx) => (
                   <li key={idx}>
-                    <Link href={link.href} className="text-sm text-background/70 hover:text-background transition">
+                    <Link
+                      href={link.href}
+                      // Changed text-background/70 hover:text-background to text-white/70 hover:text-white
+                      className="text-sm text-white/70 hover:text-white transition"
+                    >
                       {link.label}
                     </Link>
                   </li>
@@ -53,9 +73,13 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="border-t border-background/20 pt-8">
+        {/* Changed border-background/20 to border-white/20 */}
+        <div className="border-t border-white/20 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="text-sm text-background/60">© 2025 ATIS (Arya Tech IT Solutions). All rights reserved.</div>
+            {/* Changed text-background/60 to text-white/60 */}
+            <div className="text-sm text-white/60">
+              © 2025 ATIS (Arya Tech IT Solutions). All rights reserved.
+            </div>
 
             <div className="flex gap-4">
               <Link href="#" className="hover:text-accent transition">
@@ -70,10 +94,17 @@ export default function Footer() {
             </div>
 
             <div className="flex gap-6 text-sm">
-              <Link href="/privacy" className="text-background/60 hover:text-background transition">
+              {/* Changed text-background/60 hover:text-background to text-white/60 hover:text-white */}
+              <Link
+                href="/privacy"
+                className="text-white/60 hover:text-white transition"
+              >
                 Privacy Policy
               </Link>
-              <Link href="/terms" className="text-background/60 hover:text-background transition">
+              <Link
+                href="/terms"
+                className="text-white/60 hover:text-white transition"
+              >
                 Terms
               </Link>
             </div>

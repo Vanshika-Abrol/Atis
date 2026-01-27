@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { useState } from "react"
 import { Menu, X } from "lucide-react"
 
@@ -8,14 +9,20 @@ export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
-    <nav className="fixed w-full top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+    // Changed bg-background/95 to bg-white/95
+    <nav className="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border">
       <div className="section-container flex justify-between items-center h-16">
+        
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-            <span className="text-primary-foreground font-bold text-lg">A</span>
-          </div>
-          <span className="font-bold text-lg hidden sm:inline">ATIS</span>
+        <Link href="/" className="flex items-center">
+          <Image
+            src="/logo.png"
+            alt="ATIS Logo"
+            width={120}      // customize size here
+            height={40}
+            className="h-8 w-auto sm:h-10" // responsive sizing
+            priority
+          />
         </Link>
 
         {/* Desktop Menu */}
@@ -45,14 +52,16 @@ export default function Navigation() {
         </div>
 
         {/* Mobile Menu Button */}
-        <button className="md:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+        <button className="md:hidden" onClick={() => 
+        setMobileMenuOpen(!mobileMenuOpen)}>
           {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-border bg-background">
+        // Changed bg-background to bg-white
+        <div className="md:hidden border-t border-border bg-white">
           <div className="section-container py-4 flex flex-col gap-4">
             <Link href="/about" className="text-sm hover:text-primary transition">
               About

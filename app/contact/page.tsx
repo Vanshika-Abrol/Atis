@@ -57,7 +57,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h3 className="font-semibold mb-1">Phone</h3>
-                    <p className="text-muted-foreground">+1 (234) 567-8900</p>
+                    <p className="text-muted-foreground">+27 67 186 00 35</p>
                   </div>
                 </div>
 
@@ -67,7 +67,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h3 className="font-semibold mb-1">Email</h3>
-                    <p className="text-muted-foreground">contact@atis.com</p>
+                    <p className="text-muted-foreground">info@aryatis.com</p>
                   </div>
                 </div>
 
@@ -78,11 +78,13 @@ export default function Contact() {
                   <div>
                     <h3 className="font-semibold mb-1">Address</h3>
                     <p className="text-muted-foreground">
-                      123 Tech Avenue
+                      02 COLDSTREAM DRIVE
+                      <br/>
+                      LITTLEFALLS
                       <br />
-                      San Francisco, CA 94102
+                      GAUTENG
                       <br />
-                      United States
+                      1725
                     </p>
                   </div>
                 </div>
