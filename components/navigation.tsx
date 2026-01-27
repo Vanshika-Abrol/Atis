@@ -10,7 +10,7 @@ export default function Navigation() {
 
   return (
     // Changed bg-background/95 to bg-white/95
-    <nav className="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border">
+    <nav className="fixed w-full top-0 z-50 bg-white backdrop-blur-sm border-b border-border">
       <div className="section-container flex justify-between items-center h-16">
         
         {/* Logo */}
