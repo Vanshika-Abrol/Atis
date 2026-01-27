@@ -24,7 +24,7 @@ export default function CTA() {
             href="tel:+1234567890"
             className="inline-flex items-center justify-center px-8 py-3 border-2 border-primary-foreground text-primary-foreground rounded-lg hover:bg-primary-foreground/10 transition font-medium"
           >
-            +1 (234) 567-890
+            +27 67 186 0035
           </a>
         </div>
       </div>
